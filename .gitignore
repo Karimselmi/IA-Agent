@@ -1,0 +1,44 @@
+# ── Secret keys ──────────────────────────────
+.env
+.env.local
+.env.backup
+
+# ── Python virtual environment ───────────────
+venv/
+env/
+.venv/
+
+# ── Python cache ─────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+
+# ── FAISS vector index (auto-regenerated) ────
+*.faiss
+*.index
+vectorstore/
+
+# ── Uploaded PDFs (user data, not code) ──────
+*.pdf
+uploads/
+
+# ── IDE folders ──────────────────────────────
+.idea/
+.vscode/
+*.iml
+
+# ── OS files ─────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Logs and temp files ───────────────────────
+*.log
+*.tmp
+*.temp
+
+# ── HuggingFace model cache ───────────────────
+.cache/
+models/

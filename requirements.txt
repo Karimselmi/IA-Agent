@@ -1,0 +1,14 @@
+openai
+groq
+langchain
+langchain-community
+faiss-cpu
+gradio
+tavily-python
+chromadb
+sentence-transformers
+pypdf
+tiktoken
+rank-bm25
+python-dotenv
+tavily
