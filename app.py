@@ -12,57 +12,60 @@ def chat(message, history):
 
 def upload_pdf(file):
     if file is None:
-        return "❌ No file selected."
+        return "❌ Aucun fichier sélectionné."
     result = load_pdf(file.name)
     return result
 
-with gr.Blocks(title="Research Assistant Agent") as demo:
+with gr.Blocks(title="Expert Agent in Cybersecurity") as demo:
 
-    # Header
-    gr.Markdown("# 🔬 Research Assistant Agent")
+    gr.Markdown("# 🔐 Expert Agent in Cybersecurity")
     gr.Markdown(
-        "An intelligent agent that can **search the web**, **analyze PDFs**, "
-        "**execute Python code**, and **remember information** across your session."
+        "Agent IA autonome spécialisé en **Pentesting**, **CVE**, **CTF**, "
+        "**OSINT**, **Cryptographie**, **Forensics** et **Reverse Engineering**. "
+        "Recherche temps réel · Analyse de rapports PDF · Exécution de scripts Python."
     )
 
     with gr.Row():
-        # Left — main chat (scale 3 = wider)
         with gr.Column(scale=3):
             gr.ChatInterface(
                 fn=chat,
                 chatbot=gr.Chatbot(
                     height=500,
-                    placeholder="Ask me anything — I'll search, analyze, or calculate for you.",
+                    placeholder="Pose ta question en cybersécurité...",
                     show_label=False,
                 ),
                 textbox=gr.Textbox(
-                    placeholder="Type your question here...",
+                    placeholder="Ex: Cherche les dernières CVE critiques Apache 2024...",
                     container=False,
                     scale=7,
                 ),
                 examples=[
-                    "What is RAG and how does it work?",
-                    "Search for the latest research on LLM hallucination in 2024",
-                    "Calculate the perplexity if cross-entropy loss is 2.3",
-                    "What does the uploaded PDF talk about?",
-                    "Search for what BLEU score is, then calculate it for: reference='the cat sat on the mat', hypothesis='the cat is on the mat'",
+                    # From CDC section 2.3 use cases
+                    "Cherche les dernières CVE critiques de 2024 pour Apache",
+                    "Explique comment fonctionne une attaque XSS et donne un payload de test",
+                    "Écris un script Python pour encoder 'admin:password' en Base64 et MD5",
+                    "Quelles sont les étapes d'un pentest selon la méthodologie PTES ?",
+                    "Cherche des writeups CTF sur des challenges de buffer overflow (Pwn)",
+                    "Explique le Reverse Engineering d'un binaire ELF Linux",
                 ],
-                submit_btn="Send",
+                submit_btn="Envoyer",
             )
 
-        # Right — PDF upload panel
         with gr.Column(scale=1):
-            gr.Markdown("### 📄 Upload a PDF")
-            gr.Markdown("Upload any research paper or document. The agent will be able to answer questions about its content.")
+            gr.Markdown("### 📄 Upload un document")
+            gr.Markdown(
+                "Rapports de pentest, writeups CTF, "
+                "documentation technique, bulletins CVE..."
+            )
             pdf_input = gr.File(
-                label="Research Paper",
+                label="PDF",
                 file_types=[".pdf"]
             )
-            upload_btn = gr.Button("📥 Load into agent", variant="primary")
+            upload_btn = gr.Button("📥 Charger dans l'agent", variant="primary")
             upload_status = gr.Textbox(
-                label="Status",
+                label="Statut",
                 interactive=False,
-                placeholder="No document loaded yet..."
+                placeholder="Aucun document chargé..."
             )
             upload_btn.click(
                 fn=upload_pdf,
@@ -71,13 +74,22 @@ with gr.Blocks(title="Research Assistant Agent") as demo:
             )
 
             gr.Markdown("---")
-            gr.Markdown("### 🛠️ Available Tools")
+            gr.Markdown("### 🛠️ Outils disponibles")
             gr.Markdown("""
-- 🌐 **Web search** — Tavily real-time search
-- 📄 **PDF analysis** — Hybrid RAG (FAISS + BM25)
-- 🐍 **Code executor** — Python sandbox
-- 🧠 **Memory** — Session key-value store
+- 🌐 **Web Search** — CVEs, exploits, outils (Tavily)
+- 📄 **Analyse PDF** — RAG hybride FAISS + BM25
+- 🐍 **Code Python** — encodage, hash, scripts
+- 🧠 **Mémoire** — cible, scope, contexte session
             """)
+
+            gr.Markdown("---")
+            gr.Markdown("### ⚠️ Usage éthique")
+            gr.Markdown(
+                "<small>Cet agent est conçu pour un usage "
+                "**éducatif uniquement**. "
+                "Toute technique offensive doit être appliquée "
+                "sur des systèmes **autorisés**.</small>"
+            )
 
 demo.launch(
     theme=gr.themes.Soft(),
